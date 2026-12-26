@@ -475,7 +475,10 @@ jobs:
       # ---------- 6. 编译 ----------
       - name: 启用交换空间
         run: |
-          sudo truncate -s 8G /swapfile
+          sudo swapoff -a || true
+          sudo umount /swapfile || true
+          sudo rm -f /swapfile
+          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=progress
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
