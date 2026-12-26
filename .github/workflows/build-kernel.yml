@@ -53,15 +53,15 @@ on:
 
       # ---------------- SukiSU Nova 配置 ----------------
       nova_source:
-        description: "Nova 仓库 (默认官方 SukiSU-Nova/SukiSU-Nova；可改 fork)"
+        description: "Nova 仓库 (默认同步源 hankexin52-arch/SukiSU-Nova-Sync；可改 fork)"
         required: false
         type: string
-        default: "SukiSU-Nova/SukiSU-Nova"
+        default: "hankexin52-arch/SukiSU-Nova-Sync"
       nova_branch:
         description: "Nova 分支: main(GKI/kprobe) 或 builtin(手动hook)"
         required: false
         type: string
-        default: "main"
+        default: "builtin"
       nova_ref:
         description: "Nova 版本/tag/commit (留空 = 分支最新)"
         required: false
@@ -142,6 +142,13 @@ jobs:
       actions: write
 
     steps:
+      - name: 启用交换空间
+        run: |
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          sudo swapon --show
       - name: 检出构建脚本
         uses: actions/checkout@v4
 
