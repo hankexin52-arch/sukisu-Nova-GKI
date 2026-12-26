@@ -89,7 +89,7 @@ echo "MAKE_GOALS = $MAKE_GOALS"
 # 内存
 MEM_MB=$(awk '/MemTotal/{printf "%d", $2/1024}' /proc/meminfo 2>/dev/null || echo 0)
 echo "可用内存: ${MEM_MB} MB"
-JOBS=$(nproc)
+JOBS=1
 
 # ---------- 1. 生成 .config ----------
 # defconfig 位置优先级：用户指定的 defconfig_path > 常见默认目录
