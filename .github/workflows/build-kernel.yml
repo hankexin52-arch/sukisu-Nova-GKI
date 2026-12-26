@@ -473,6 +473,13 @@ jobs:
           echo "GCC_DIR=$GITHUB_WORKSPACE/gcc" >> $GITHUB_ENV
 
       # ---------- 6. 编译 ----------
+      - name: 启用交换空间
+        run: |
+          sudo truncate -s 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          sudo swapon --show
       - name: 编译内核
         run: |
           bash scripts/build-kernel.sh
