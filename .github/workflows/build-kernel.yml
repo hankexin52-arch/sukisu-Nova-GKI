@@ -142,13 +142,6 @@ jobs:
       actions: write
 
     steps:
-      - name: 启用交换空间
-        run: |
-          sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=progress
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
-          sudo swapon --show
       - name: 检出构建脚本
         uses: actions/checkout@v4
 
