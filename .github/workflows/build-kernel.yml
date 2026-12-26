@@ -136,7 +136,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 355
     permissions:
       contents: write
       actions: write
